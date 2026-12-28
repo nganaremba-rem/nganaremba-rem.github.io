@@ -100,11 +100,13 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <div className="languages" data-scroll>
-            <p className="wrap tools">Programmes in seven languages</p>
-            <ul>
-              {languages.map((l) => (
-                <li key={l}>{l}</li>
+          <div className="wrap languages">
+            <p className="tools">Programmes in seven languages</p>
+            <ul data-reveal>
+              {languages.map((l, i) => (
+                <li key={l} style={{ transitionDelay: `${i * 70}ms` }}>
+                  {l}
+                </li>
               ))}
             </ul>
           </div>

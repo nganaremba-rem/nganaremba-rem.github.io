@@ -1,11 +1,15 @@
 :root {
   color-scheme: light dark;
-  --page: light-dark(#ffffff, #101112);
-  --surface: light-dark(#f3f3f1, #17191a);
-  --ink: light-dark(#141516, #ededea);
-  --muted: light-dark(#5b5e61, #a3a6a8);
-  --rule: light-dark(#dcdcd8, #33363a);
-  --accent: light-dark(#d63a1e, #ff6a4a);
+  --page: light-dark(#ffffff, #0a1026);
+  --surface: light-dark(#edf1fd, #121a3a);
+  --ink: light-dark(#0b1638, #e8edff);
+  --muted: light-dark(#525d80, #9ca8d2);
+  --rule: light-dark(#d3dbf2, #2a3664);
+  --accent: light-dark(#2347e8, #8ba4ff);
+  --end-page: light-dark(#1a34b8, #121a3a);
+  --end-ink: light-dark(#ffffff, #e8edff);
+  --end-rule: light-dark(#6f86ea, #46558f);
+  --end-accent: light-dark(#b8c6ff, #8ba4ff);
   --bar: 64px;
   --gutter: clamp(20px, 5vw, 72px);
   --out: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -268,7 +272,7 @@ h3 {
   padding: 0 20px 0 26px;
   overflow: clip;
   border-radius: 28px;
-  background: var(--ink);
+  background: var(--accent);
   color: var(--page);
   font-size: 1.0625rem;
   font-weight: 600;
@@ -289,7 +293,7 @@ h3 {
   width: 26rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--ink);
   translate: -50% -50%;
   scale: 0;
   transition: scale 0.6s var(--out);
@@ -482,7 +486,10 @@ h3 {
   overflow: clip;
 }
 
+/* The 3D scene reads its two colours from here. */
 .letters {
+  color: var(--ink);
+  outline-color: var(--accent);
   position: absolute;
   inset: 0;
   width: 100%;
@@ -612,21 +619,18 @@ h3 {
 }
 
 .languages {
-  --p: 0;
-  padding-block: clamp(96px, 12vw, 176px) clamp(56px, 7vw, 104px);
+  padding-block: clamp(88px, 11vw, 160px) clamp(72px, 9vw, 128px);
 }
 
 .languages ul {
   display: flex;
-  gap: 0.5em;
-  width: max-content;
-  padding-left: var(--gutter);
-  font-size: clamp(3.5rem, 11vw, 10rem);
+  flex-wrap: wrap;
+  gap: 0 0.42em;
+  margin-top: 12px;
+  font-size: clamp(2.5rem, 7vw, 5rem);
   font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: 1.2;
-  transform: translateX(calc((var(--p) - 1) * 32%));
-  will-change: transform;
+  letter-spacing: -0.045em;
+  line-height: 1.16;
 }
 
 .languages li:nth-child(even) {
@@ -800,15 +804,15 @@ h3 {
 /* Contact */
 
 .contact {
-  --page: #141516;
-  --ink: #ededea;
-  --rule: #4a4d50;
-  --accent: #ff6a4a;
+  --page: var(--end-page);
+  --ink: var(--end-ink);
+  --rule: var(--end-rule);
+  --accent: var(--end-accent);
   display: flex;
   align-items: center;
   min-height: calc(100svh - var(--bar));
   padding-block: 88px;
-  background: light-dark(#141516, #17191a);
+  background: var(--page);
   color: var(--ink);
 }
 
@@ -881,6 +885,19 @@ h3 {
   .js .rise[data-shown] .word > span {
     translate: 0 0;
     rotate: 0deg;
+  }
+
+  .js .languages li {
+    clip-path: inset(0 -0.1em 100%);
+    translate: 0 0.5em;
+    transition:
+      clip-path 0.8s var(--out),
+      translate 0.8s var(--out);
+  }
+
+  .js .languages [data-shown] li {
+    clip-path: inset(0 -0.1em 0);
+    translate: 0 0;
   }
 
   .js :is(.history li, .skills div)[data-reveal] {
