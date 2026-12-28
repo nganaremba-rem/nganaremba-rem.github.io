@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import { JetBrains_Mono, Kaushan_Script, Schibsted_Grotesk } from "next/font/google";
 import { site } from "@/lib/content";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const grotesk = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const script = Kaushan_Script({ subsets: ["latin"], weight: "400", variable: "--font-script" });
 
 const title = `${site.name}, full stack developer`;
 
@@ -56,7 +57,7 @@ const person = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${grotesk.variable} ${mono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`${grotesk.variable} ${mono.variable} ${script.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

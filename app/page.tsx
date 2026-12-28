@@ -36,7 +36,7 @@ export default function Home() {
       <header className="bar">
         <div className="wrap">
           <a className="brand" href="#top">
-            Rem Sharma
+            Rem <span>Sharma</span>
           </a>
           <nav aria-label="Sections">
             {sections.map((s) => (

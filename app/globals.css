@@ -184,10 +184,15 @@ h3 {
 
 .brand {
   margin-right: auto;
-  padding-block: 10px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  padding: 4px 8px 4px 0;
+  color: var(--violet);
+  font: 400 1.75rem/1.3 var(--font-script), cursive;
   white-space: nowrap;
+  transition: color 0.25s;
+}
+
+.brand:hover {
+  color: var(--cyan);
 }
 
 .bar nav {
@@ -1021,7 +1026,11 @@ h3 {
 }
 
 @media (max-width: 480px) {
-  .brand,
+  .brand {
+    padding-right: 0;
+    font-size: 1.25rem;
+  }
+
   .bar nav a {
     font-size: 0.875rem;
   }
@@ -1040,8 +1049,18 @@ h3 {
   }
 }
 
+/* No room for both names beside the menu on the narrowest phones. */
+@media (max-width: 385px) {
+  .brand {
+    font-size: 1.5rem;
+  }
+
+  .brand span {
+    display: none;
+  }
+}
+
 @media (max-width: 350px) {
-  .brand,
   .bar nav a {
     font-size: 0.8125rem;
   }
