@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import { site } from "@/lib/content";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -29,7 +30,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description: site.description, images: ["/og.png"] },
 };
 
-export const viewport: Viewport = { themeColor: "#ffc21a", colorScheme: "light" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffc21a" },
+    { media: "(prefers-color-scheme: dark)", color: "#191310" },
+  ],
+  colorScheme: "light dark",
+};
 
 const person = {
   "@context": "https://schema.org",
@@ -52,7 +59,10 @@ const person = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         {children}
         <script
