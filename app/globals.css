@@ -1,15 +1,17 @@
 :root {
   color-scheme: light dark;
-  --page: light-dark(#ffffff, #0a1026);
-  --surface: light-dark(#edf1fd, #121a3a);
-  --ink: light-dark(#0b1638, #e8edff);
-  --muted: light-dark(#525d80, #9ca8d2);
-  --rule: light-dark(#d3dbf2, #2a3664);
-  --accent: light-dark(#2347e8, #8ba4ff);
-  --end-page: light-dark(#1a34b8, #121a3a);
-  --end-ink: light-dark(#ffffff, #e8edff);
-  --end-rule: light-dark(#6f86ea, #46558f);
-  --end-accent: light-dark(#b8c6ff, #8ba4ff);
+  --page: light-dark(#ffffff, #07090f);
+  --surface: light-dark(#f3f5f9, #0e121b);
+  --ink: light-dark(#0a0e19, #f0f3fa);
+  --muted: light-dark(#545e75, #9aa5bb);
+  --rule: light-dark(#dbe0ea, #262d3c);
+  --cyan: light-dark(#00799c, #2bd4ee);
+  --violet: light-dark(#6a42e2, #a996ff);
+  --green: light-dark(#0a7d43, #4ee08a);
+  --cta: light-dark(#0a0e19, #2bd4ee);
+  --cta-ink: light-dark(#ffffff, #07090f);
+  --cta-flood: light-dark(#6a42e2, #a996ff);
+  --accent: var(--cyan);
   --bar: 64px;
   --gutter: clamp(20px, 5vw, 72px);
   --out: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -272,8 +274,8 @@ h3 {
   padding: 0 20px 0 26px;
   overflow: clip;
   border-radius: 28px;
-  background: var(--accent);
-  color: var(--page);
+  background: var(--cta);
+  color: var(--cta-ink);
   font-size: 1.0625rem;
   font-weight: 600;
   text-decoration: none;
@@ -293,7 +295,7 @@ h3 {
   width: 26rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--cta-flood);
   translate: -50% -50%;
   scale: 0;
   transition: scale 0.6s var(--out);
@@ -486,10 +488,7 @@ h3 {
   overflow: clip;
 }
 
-/* The 3D scene reads its two colours from here. */
 .letters {
-  color: var(--ink);
-  outline-color: var(--accent);
   position: absolute;
   inset: 0;
   width: 100%;
@@ -519,13 +518,19 @@ h3 {
   white-space: nowrap;
 }
 
-.typed b {
-  color: var(--accent);
+.typed {
+  color: var(--muted);
+}
+
+.typed b,
+.typed i {
+  color: var(--green);
+  font-style: normal;
   font-weight: 500;
 }
 
-.typed i {
-  color: var(--muted);
+.typed em {
+  color: var(--ink);
   font-style: normal;
 }
 
@@ -633,13 +638,22 @@ h3 {
   line-height: 1.16;
 }
 
-.languages li:nth-child(even) {
-  color: var(--accent);
+.languages li:nth-child(2) {
+  color: var(--cyan);
+}
+
+.languages li:nth-child(4) {
+  color: var(--violet);
+}
+
+.languages li:nth-child(6) {
+  color: var(--green);
 }
 
 /* Eyongkart */
 
 .shop {
+  --accent: var(--violet);
   overflow: clip;
 }
 
@@ -712,6 +726,7 @@ h3 {
 /* Kawasaki */
 
 .job {
+  --accent: var(--green);
   padding-block: clamp(80px, 11vw, 168px);
   overflow-x: clip;
 }
@@ -803,16 +818,20 @@ h3 {
 
 /* Contact */
 
+/* Always dark, so the page ends on the same note in both themes. */
 .contact {
-  --page: var(--end-page);
-  --ink: var(--end-ink);
-  --rule: var(--end-rule);
-  --accent: var(--end-accent);
+  --page: #07090f;
+  --ink: #f0f3fa;
+  --rule: #38415a;
+  --accent: #2bd4ee;
+  --cta: #2bd4ee;
+  --cta-ink: #07090f;
+  --cta-flood: #a996ff;
   display: flex;
   align-items: center;
   min-height: calc(100svh - var(--bar));
   padding-block: 88px;
-  background: var(--page);
+  background: #0e121b;
   color: var(--ink);
 }
 
