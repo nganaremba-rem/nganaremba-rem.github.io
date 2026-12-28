@@ -12,13 +12,19 @@ export const site = {
   eyongkart: "https://eyongkart.com",
 };
 
-/** Stops on the tuning dial, in page order. `id` matches a section id. */
-export const stations = [
-  { id: "top", label: "Start" },
-  { id: "radio", label: "Manipur Radio" },
-  { id: "eyongkart", label: "Eyongkart" },
-  { id: "day-job", label: "Kawasaki" },
-  { id: "background", label: "Background" },
+/** Phrases for the typewriter in the hero. */
+export const roles = [
+  "full stack developer",
+  "react & next.js",
+  "node.js & fastapi",
+  "aws & devops",
+  "react native & electron",
+  "self-hosting enthusiast",
+];
+
+export const sections = [
+  { id: "work", label: "Work" },
+  { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
 
