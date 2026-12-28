@@ -1,12 +1,14 @@
 import Image from "next/image";
 import { CopyEmail } from "@/components/CopyEmail";
 import { Dial } from "@/components/Dial";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { dayJob, history, languages, site, skills } from "@/lib/content";
 
 export default function Home() {
   return (
     <>
       <header className="hero" id="top">
+        <ThemeToggle />
         <div className="wrap hero-grid">
           <h1>
             Nganaremba
@@ -191,6 +193,7 @@ export default function Home() {
             <a className="button" href={site.github}>
               GitHub
             </a>
+            <ThemeToggle />
           </p>
         </div>
       </footer>
