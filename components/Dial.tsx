@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { stations } from "@/lib/content";
 
 const last = stations.length - 1;
@@ -98,6 +99,7 @@ export function Dial() {
           <span className="needle" />
         </div>
       </div>
+      <ThemeToggle />
     </nav>
   );
 }
