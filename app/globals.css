@@ -1,12 +1,26 @@
 :root {
+  color-scheme: light dark;
+  --page: light-dark(#fff, #191310);
+  --ink: light-dark(#1b1512, #f7ecdf);
+  --panel: light-dark(#ffc21a, #191310);
+  --panel-ink: light-dark(#1b1512, #ffc21a);
   --amber: #ffc21a;
-  --ink: #1b1512;
-  --red: #d92a1c;
-  --cocoa: #2b2020;
-  --leaf: #0f5a4a;
+  --needle: light-dark(#d92a1c, #ff4b36);
+  --link: light-dark(#d92a1c, #ff8571);
+  --cocoa: light-dark(#2b2020, #2e2220);
+  --leaf: light-dark(#0f5a4a, #0c4237);
+  --red: light-dark(#d92a1c, #9e2015);
   --white: #fff;
-  --rule: #1b151226;
+  --rule: light-dark(#1b151226, #f7ecdf33);
   --dial: 84px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 * {
@@ -22,7 +36,7 @@ html {
 }
 
 body {
-  background: var(--white);
+  background: var(--page);
   color: var(--ink);
   font: 400 1.0625rem/1.55 var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   overflow-x: clip;
@@ -126,24 +140,48 @@ h3 {
 
 .button.solid,
 .button:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--white);
+  background: var(--panel-ink);
+  border-color: var(--panel-ink);
+  color: var(--panel);
 }
 
 .button.solid:hover {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--needle);
+  border-color: var(--needle);
+  color: light-dark(#fff, #191310);
+}
+
+.contact .button:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--red);
+}
+
+.to-light,
+[data-theme="dark"] .to-dark {
+  display: none;
+}
+
+[data-theme="dark"] .to-light {
+  display: inline;
 }
 
 /* Hero: the lit face of a radio set */
 
 .hero {
-  background: var(--amber);
+  position: relative;
+  background: var(--panel);
+  color: var(--panel-ink);
   min-height: calc(100svh - var(--dial));
   display: flex;
   align-items: flex-end;
   padding-block: clamp(40px, 8vh, 96px);
+}
+
+.hero .theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: max(clamp(20px, 5vw, 72px), (100% - 1240px) / 2);
 }
 
 .hero-grid {
@@ -181,8 +219,9 @@ h1 {
   top: 0;
   z-index: 10;
   height: var(--dial);
-  background: var(--amber);
-  border-bottom: 2px solid var(--ink);
+  background: var(--panel);
+  color: var(--panel-ink);
+  border-bottom: 2px solid var(--panel-ink);
 }
 
 .dial-inner {
@@ -231,7 +270,7 @@ h1 {
   width: 2px;
   height: 10px;
   margin-left: -1px;
-  background: var(--ink);
+  background: var(--panel-ink);
 }
 
 .scale .mid {
@@ -249,7 +288,7 @@ h1 {
   bottom: -2px;
   width: 6px;
   margin-left: -3px;
-  background: var(--red);
+  background: var(--needle);
 }
 
 .needle::before {
@@ -260,7 +299,7 @@ h1 {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--red);
+  background: var(--needle);
   transform: translate(-50%, -20%);
 }
 
@@ -368,7 +407,7 @@ h1 {
 }
 
 .shop .link {
-  color: var(--red);
+  color: var(--link);
 }
 
 /* Day job */
