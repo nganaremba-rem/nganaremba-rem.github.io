@@ -38,7 +38,8 @@ export function Typewriter({ phrases }: { phrases: string[] }) {
     <p className="typed">
       <span className="sr-only">{phrases.join(", ")}</span>
       <span aria-hidden="true">
-        <b>const</b> role = <i>&quot;{text}</i>
+        <b>const</b> role = <i>&quot;</i>
+        <em>{text}</em>
         <span className="caret" />
         <i>&quot;</i>
       </span>
