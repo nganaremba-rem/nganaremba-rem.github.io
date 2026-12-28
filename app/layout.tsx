@@ -1,14 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import { site } from "@/lib/content";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
-});
+const grotesk = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" });
 
 const title = `${site.name}, full stack developer`;
 
@@ -32,8 +28,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffc21a" },
-    { media: "(prefers-color-scheme: dark)", color: "#191310" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#121314" },
   ],
   colorScheme: "light dark",
 };
@@ -59,7 +55,7 @@ const person = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={grotesk.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -1,24 +1,22 @@
 import Image from "next/image";
 import { CopyEmail } from "@/components/CopyEmail";
 import { Dial } from "@/components/Dial";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { dayJob, history, languages, site, skills } from "@/lib/content";
 
 export default function Home() {
   return (
     <>
       <header className="hero" id="top">
-        <ThemeToggle />
         <div className="wrap hero-grid">
-          <h1>
-            Nganaremba
-            <br />
-            Sharma
-          </h1>
-          <div className="intro">
-            <p>
-              I’m a full stack developer in Imphal, India. For three years I’ve built web, mobile
-              and desktop software, and looked after the servers it runs on.
+          <div className="hero-text">
+            <h1>
+              Nganaremba
+              <br />
+              Sharma
+            </h1>
+            <p className="statement">
+              Full stack developer in Imphal, India. For three years I’ve built web, mobile and
+              desktop software, and looked after the servers it runs on.
             </p>
             <p className="actions">
               <a className="button solid" href={`mailto:${site.email}`}>
@@ -31,6 +29,22 @@ export default function Home() {
                 LinkedIn
               </a>
             </p>
+          </div>
+          <div className="hero-phones">
+            <Image
+              src="/radio-home.webp"
+              width={416}
+              height={886}
+              preload
+              alt="Manipur Radio home screen with Live, News, Anytime Radio, Recording, Settings and Calendar"
+            />
+            <Image
+              src="/radio-live.webp"
+              width={416}
+              height={886}
+              preload
+              alt="Manipur Radio live screen listing today’s programmes"
+            />
           </div>
         </div>
       </header>
@@ -63,10 +77,10 @@ export default function Home() {
             </div>
             <div className="phones">
               <Image
-                src="/radio-home.webp"
+                src="/radio-anytime.webp"
                 width={416}
                 height={886}
-                alt="Manipur Radio home screen with Live, News, Anytime Radio, Recording, Settings and Calendar"
+                alt="Manipur Radio catch-up screen with a time slider, playback controls and a record button"
               />
               <Image
                 src="/radio-news.webp"
@@ -193,7 +207,6 @@ export default function Home() {
             <a className="button" href={site.github}>
               GitHub
             </a>
-            <ThemeToggle />
           </p>
         </div>
       </footer>
