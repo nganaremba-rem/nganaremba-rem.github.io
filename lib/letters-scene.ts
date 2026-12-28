@@ -1,11 +1,11 @@
 import {
-  ACESFilmicToneMapping,
   Color,
   DirectionalLight,
   ExtrudeGeometry,
   Group,
   Mesh,
-  MeshPhysicalMaterial,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
   PerspectiveCamera,
   PMREMGenerator,
   Raycaster,
@@ -17,20 +17,17 @@ import {
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import glyphs from "@/lib/letters.json";
 
+/** Flat fronts in the text colour keep the word readable; the depth is the accent. */
 const COLORS = {
-  light: { base: "#1b1d20", accent: "#ef4a24" },
-  dark: { base: "#e9e8e3", accent: "#ff5a35" },
+  light: { front: "#141516", side: "#d63a1e" },
+  dark: { front: "#ededea", side: "#f2502f" },
 };
 
-/** Resting pose of each letter: offsets are in em, angles in radians. */
-const POSES = [
-  { y: 0.02, z: 0, rx: 0.1, ry: -0.42, rz: 0.05 },
-  { y: -0.05, z: 0.22, rx: -0.12, ry: 0.3, rz: -0.09 },
-  { y: 0.04, z: -0.05, rx: 0.12, ry: -0.24, rz: 0.04 },
-];
+/** The word is turned slightly, as one piece, so its sides show. */
+const TURN = { x: 0.05, y: -0.36 };
 
-const DEPTH = 0.26;
-const TRACKING = 0.05;
+const DEPTH = 0.24;
+const TRACKING = 0.035;
 const CAMERA_Z = 6;
 const FOV = 32;
 
@@ -46,10 +43,10 @@ function buildGeometry(path: (string | number)[][]) {
     depth: DEPTH,
     curveSegments: 20,
     bevelEnabled: true,
-    bevelThickness: 0.035,
-    bevelSize: 0.022,
-    bevelOffset: -0.012,
-    bevelSegments: 7,
+    bevelThickness: 0.008,
+    bevelSize: 0.006,
+    bevelOffset: -0.006,
+    bevelSegments: 3,
   });
   geometry.computeBoundingBox();
   return geometry;
@@ -60,18 +57,18 @@ export function createLettersScene(canvas: HTMLCanvasElement) {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.toneMapping = ACESFilmicToneMapping;
 
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
   const room = new RoomEnvironment();
   const environment = pmrem.fromScene(room, 0.03);
   scene.environment = environment.texture;
+  scene.environmentIntensity = 0.5;
   room.dispose();
   pmrem.dispose();
 
-  const key = new DirectionalLight("#ffffff", 2.2);
-  key.position.set(-3, 5, 6);
+  const key = new DirectionalLight("#ffffff", 1.3);
+  key.position.set(4, 5, 5);
   scene.add(key);
 
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 50);
@@ -80,31 +77,34 @@ export function createLettersScene(canvas: HTMLCanvasElement) {
   const word = new Group();
   scene.add(word);
 
-  const base = new MeshPhysicalMaterial({ roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.18 });
-  const accent = base.clone();
+  // Fronts ignore the lighting, so they are always the exact text colour.
+  const front = new MeshBasicMaterial();
+  const side = new MeshStandardMaterial({ roughness: 0.55 });
 
   let pen = 0;
-  const letters = glyphs.map((glyph, i) => {
+  const letters = glyphs.map((glyph) => {
     const geometry = buildGeometry(glyph.path);
     const box = geometry.boundingBox!;
     const width = box.max.x - box.min.x;
     const middle = (box.max.y + box.min.y) / 2;
     geometry.translate(-(box.min.x + width / 2), -middle, -DEPTH / 2);
 
-    const mesh = new Mesh(geometry, i === 1 ? accent : base);
+    const mesh = new Mesh(geometry, [front, side]);
     const x = pen + width / 2;
     pen += width + TRACKING;
     word.add(mesh);
-    return { mesh, x, middle, pose: POSES[i], spin: 0, spinSpeed: 0, tiltX: 0, tiltY: 0, vx: 0, vy: 0 };
+    return { mesh, x, middle, spin: 0, spinSpeed: 0, tiltX: 0, tiltY: 0, vx: 0, vy: 0 };
   });
   const wordWidth = pen - TRACKING;
   for (const l of letters) l.x -= wordWidth / 2;
 
   function applyTheme() {
     const theme = document.documentElement.dataset.theme === "dark" ? COLORS.dark : COLORS.light;
-    base.color = new Color(theme.base);
-    accent.color = new Color(theme.accent);
+    front.color = new Color(theme.front);
+    side.color = new Color(theme.side);
   }
+
+  let restY = 0;
 
   function layout() {
     const { clientWidth: w, clientHeight: h } = host;
@@ -116,8 +116,9 @@ export function createLettersScene(canvas: HTMLCanvasElement) {
     const viewHeight = 2 * CAMERA_Z * Math.tan((FOV * Math.PI) / 360);
     const viewWidth = viewHeight * camera.aspect;
     const wide = w > 860;
-    word.scale.setScalar(Math.min((viewWidth * (wide ? 0.42 : 0.78)) / wordWidth, viewHeight * (wide ? 0.72 : 0.42)));
-    word.position.set(wide ? viewWidth * 0.235 : 0, wide ? viewHeight * 0.02 : -viewHeight * 0.27, 0);
+    word.scale.setScalar(Math.min((viewWidth * (wide ? 0.39 : 0.78)) / wordWidth, viewHeight * (wide ? 0.72 : 0.42)));
+    restY = wide ? viewHeight * 0.02 : -viewHeight * 0.27;
+    word.position.set(wide ? viewWidth * 0.212 : 0, restY, 0);
   }
 
   const pointer = new Vector2(0, 0);
@@ -162,8 +163,8 @@ export function createLettersScene(canvas: HTMLCanvasElement) {
 
     letters.forEach((l, i) => {
       // A damped spring pulls each letter towards the pointer and back.
-      const targetY = pointerInside ? pointer.x * 0.55 : 0;
-      const targetX = pointerInside ? -pointer.y * 0.4 : 0;
+      const targetY = pointerInside ? pointer.x * 0.16 : 0;
+      const targetX = pointerInside ? -pointer.y * 0.12 : 0;
       const stiffness = 38 - i * 7;
       l.vx += ((targetX - l.tiltX) * stiffness - l.vx * 7) * dt;
       l.vy += ((targetY - l.tiltY) * stiffness - l.vy * 7) * dt;
@@ -175,19 +176,14 @@ export function createLettersScene(canvas: HTMLCanvasElement) {
       l.spinSpeed += ((rest - l.spin) * 7 - l.spinSpeed * 1.7) * dt;
       l.spin += l.spinSpeed * dt;
 
-      const float = Math.sin(t * 0.9 + i * 1.7);
-      const side = i - 1;
-      l.mesh.position.set(
-        l.x + side * scrolled * 0.45,
-        l.middle - 0.36 + l.pose.y + float * 0.022 + scrolled * (0.25 + i * 0.28),
-        l.pose.z + scrolled * side * 0.5,
-      );
-      l.mesh.rotation.set(
-        l.pose.rx + l.tiltX + scrolled * 0.9,
-        l.pose.ry + l.tiltY + l.spin + float * 0.04 + scrolled * side * 1.1,
-        l.pose.rz - scrolled * side * 0.35,
-      );
+      const float = Math.sin(t * 0.9 + i * 1.1);
+      l.mesh.position.set(l.x, l.middle - 0.36 + float * 0.014, 0);
+      l.mesh.rotation.set(l.tiltX, l.tiltY + l.spin, 0);
     });
+
+    // Scrolling turns the word to face the reader while it drifts up.
+    word.rotation.set(TURN.x * (1 - scrolled), TURN.y * (1 - scrolled), 0);
+    word.position.y = restY + scrolled * 0.35;
     renderer.render(scene, camera);
   }
 
@@ -237,8 +233,8 @@ export function createLettersScene(canvas: HTMLCanvasElement) {
     host.removeEventListener("pointerleave", onLeave);
     host.removeEventListener("click", onClick as EventListener);
     for (const l of letters) l.mesh.geometry.dispose();
-    base.dispose();
-    accent.dispose();
+    front.dispose();
+    side.dispose();
     environment.dispose();
     renderer.dispose();
   };
