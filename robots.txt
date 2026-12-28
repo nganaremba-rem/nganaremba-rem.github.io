@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nganaremba-rem.github.io/sitemap.xml
