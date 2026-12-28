@@ -24,10 +24,19 @@ export function ThemeToggle() {
     return () => query.removeEventListener("change", follow);
   }, []);
 
-  function toggle() {
+  function toggle(event: React.MouseEvent<HTMLButtonElement>) {
     const root = document.documentElement;
     const next: Theme = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
+    const box = event.currentTarget.getBoundingClientRect();
+    root.style.setProperty("--from-x", `${box.left + box.width / 2}px`);
+    root.style.setProperty("--from-y", `${box.top + box.height / 2}px`);
+
+    // Where supported, the new colours open out from the button as a circle.
+    const apply = () => void (root.dataset.theme = next);
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !calm) document.startViewTransition(apply);
+    else apply();
+
     try {
       localStorage.setItem(THEME_KEY, next);
     } catch {
