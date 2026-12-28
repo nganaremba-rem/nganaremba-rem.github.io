@@ -91,7 +91,8 @@ export default function Home() {
                   <dd>4.1</dd>
                 </div>
               </dl>
-              <p className="tools">Flutter, Dart, WebRTC, REST API</p>
+              <p>I first built it in React Native, then rebuilt it in Flutter.</p>
+              <p className="tools">Flutter, Dart, React Native, WebRTC, REST API</p>
               <ArrowLink href={site.playStore}>See it on Google Play</ArrowLink>
             </div>
             <div className="phones" data-scroll>

@@ -60,11 +60,6 @@ export const dayJob = [
     tools: "Classic ASP, JavaScript",
   },
   {
-    title: "Mobile releases",
-    body: "Tested a React Native app and a Flutter app, and handled publishing to the Google Play Store.",
-    tools: "React Native, Flutter",
-  },
-  {
     title: "Getting code to production",
     body: "Pipelines, containers, web server configuration and the services that keep it all running.",
     tools: "GitHub Actions, Docker, Nginx, systemd",
