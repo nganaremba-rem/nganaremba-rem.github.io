@@ -17,6 +17,9 @@ import {
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import glyphs from "@/lib/letters.json";
 
+/** Fronts match the text so the word stays readable; each depth takes an accent. */
+const SIDES = ["--cyan", "--violet", "--green"];
+
 /** The word is turned slightly, as one piece, so its sides show. */
 const TURN = { x: 0.05, y: -0.36 };
 
@@ -73,17 +76,17 @@ export function createLettersScene(canvas: HTMLCanvasElement) {
 
   // Fronts ignore the lighting, so they are always the exact text colour.
   const front = new MeshBasicMaterial();
-  const side = new MeshStandardMaterial({ roughness: 0.55 });
+  const sides = SIDES.map(() => new MeshStandardMaterial({ roughness: 0.55 }));
 
   let pen = 0;
-  const letters = glyphs.map((glyph) => {
+  const letters = glyphs.map((glyph, i) => {
     const geometry = buildGeometry(glyph.path);
     const box = geometry.boundingBox!;
     const width = box.max.x - box.min.x;
     const middle = (box.max.y + box.min.y) / 2;
     geometry.translate(-(box.min.x + width / 2), -middle, -DEPTH / 2);
 
-    const mesh = new Mesh(geometry, [front, side]);
+    const mesh = new Mesh(geometry, [front, sides[i]]);
     const x = pen + width / 2;
     pen += width + TRACKING;
     word.add(mesh);
@@ -93,10 +96,13 @@ export function createLettersScene(canvas: HTMLCanvasElement) {
   for (const l of letters) l.x -= wordWidth / 2;
 
   function applyTheme() {
-    // Fronts match the text so the word stays readable; the depth is the accent.
-    const style = getComputedStyle(canvas);
-    front.color = new Color(style.color);
-    side.color = new Color(style.outlineColor);
+    const read = (name: string) => {
+      canvas.style.color = `var(${name})`;
+      return new Color(getComputedStyle(canvas).color);
+    };
+    front.color = read("--ink");
+    sides.forEach((side, i) => (side.color = read(SIDES[i])));
+    canvas.style.color = "";
   }
 
   let restY = 0;
@@ -229,7 +235,7 @@ export function createLettersScene(canvas: HTMLCanvasElement) {
     host.removeEventListener("click", onClick as EventListener);
     for (const l of letters) l.mesh.geometry.dispose();
     front.dispose();
-    side.dispose();
+    for (const side of sides) side.dispose();
     environment.dispose();
     renderer.dispose();
   };
