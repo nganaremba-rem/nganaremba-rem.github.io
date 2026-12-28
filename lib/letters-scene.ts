@@ -17,12 +17,6 @@ import {
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import glyphs from "@/lib/letters.json";
 
-/** Flat fronts in the text colour keep the word readable; the depth is the accent. */
-const COLORS = {
-  light: { front: "#141516", side: "#d63a1e" },
-  dark: { front: "#ededea", side: "#f2502f" },
-};
-
 /** The word is turned slightly, as one piece, so its sides show. */
 const TURN = { x: 0.05, y: -0.36 };
 
@@ -99,9 +93,10 @@ export function createLettersScene(canvas: HTMLCanvasElement) {
   for (const l of letters) l.x -= wordWidth / 2;
 
   function applyTheme() {
-    const theme = document.documentElement.dataset.theme === "dark" ? COLORS.dark : COLORS.light;
-    front.color = new Color(theme.front);
-    side.color = new Color(theme.side);
+    // Fronts match the text so the word stays readable; the depth is the accent.
+    const style = getComputedStyle(canvas);
+    front.color = new Color(style.color);
+    side.color = new Color(style.outlineColor);
   }
 
   let restY = 0;
