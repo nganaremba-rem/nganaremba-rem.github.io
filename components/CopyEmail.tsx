@@ -1,23 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { IconButton } from "@/components/Button";
 
 export function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = `mailto:${email}`;
+      return;
     }
+    setCopied(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied(false), 2000);
   }
 
   return (
-    <button type="button" className="button" onClick={copy}>
-      <span aria-live="polite">{copied ? "Copied" : "Copy address"}</span>
-    </button>
+    <>
+      <IconButton
+        icon={copied ? "check" : "copy"}
+        label="Copy email address"
+        tip={copied ? "Copied" : "Copy email address"}
+        onClick={copy}
+      />
+      <span className="sr-only" aria-live="polite">
+        {copied ? "Email address copied" : ""}
+      </span>
+    </>
   );
 }
