@@ -61,7 +61,7 @@ export const dayJob = [
   },
   {
     title: "Mobile releases",
-    body: "Tested and released a React Native app, and a Flutter app for Android and iOS.",
+    body: "Tested a React Native app and a Flutter app, and handled publishing to the Google Play Store.",
     tools: "React Native, Flutter",
   },
   {
