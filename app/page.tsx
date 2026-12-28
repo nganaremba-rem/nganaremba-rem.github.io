@@ -1,61 +1,82 @@
 import Image from "next/image";
+import { ArrowLink, FillButton, IconButton } from "@/components/Button";
 import { CopyEmail } from "@/components/CopyEmail";
-import { Dial } from "@/components/Dial";
-import { dayJob, history, languages, site, skills } from "@/lib/content";
+import { Heading } from "@/components/Heading";
+import { Letters } from "@/components/Letters";
+import { ScrollEffects } from "@/components/ScrollEffects";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { Typewriter } from "@/components/Typewriter";
+import { dayJob, history, languages, roles, sections, site, skills } from "@/lib/content";
+
+const screens = [
+  { src: "/radio-live.webp", alt: "Manipur Radio live screen listing today’s programmes" },
+  {
+    src: "/radio-home.webp",
+    alt: "Manipur Radio home screen with Live, News, Anytime Radio, Recording, Settings and Calendar",
+  },
+  {
+    src: "/radio-anytime.webp",
+    alt: "Manipur Radio catch-up screen with a time slider, playback controls and a record button",
+  },
+];
+
+const products = [
+  { src: "/shop-bag-flowers.webp", w: 345, h: 475, alt: "Woven kouna reed bag embroidered with purple and white flowers" },
+  { src: "/shop-lantern.webp", w: 320, h: 496, alt: "Round bamboo hanging lantern" },
+  { src: "/shop-bag-round.webp", w: 363, h: 327, alt: "Half-moon kouna reed bag with white embroidered flowers" },
+  { src: "/shop-stool.webp", w: 262, h: 320, alt: "Woven cane stool with a blue seat" },
+  { src: "/shop-bag-embroidered.webp", w: 346, h: 481, alt: "Kouna reed handbag with red, white and orange flowers" },
+];
 
 export default function Home() {
   return (
     <>
-      <header className="hero" id="top">
-        <div className="wrap hero-grid">
-          <div className="hero-text">
-            <h1>
-              Nganaremba
-              <br />
-              Sharma
-            </h1>
-            <p className="statement">
-              Full stack developer in Imphal, India. For three years I’ve built web, mobile and
-              desktop software, and looked after the servers it runs on.
-            </p>
-            <p className="actions">
-              <a className="button solid" href={`mailto:${site.email}`}>
-                Email me
+      <ScrollEffects />
+
+      <header className="bar">
+        <div className="wrap">
+          <a className="brand" href="#top">
+            Rem Sharma
+          </a>
+          <nav aria-label="Sections">
+            {sections.map((s) => (
+              <a key={s.id} href={`#${s.id}`}>
+                {s.label}
               </a>
-              <a className="button" href={site.github}>
-                GitHub
-              </a>
-              <a className="button" href={site.linkedin}>
-                LinkedIn
-              </a>
-            </p>
-          </div>
-          <div className="hero-phones">
-            <Image
-              src="/radio-home.webp"
-              width={416}
-              height={886}
-              preload
-              alt="Manipur Radio home screen with Live, News, Anytime Radio, Recording, Settings and Calendar"
-            />
-            <Image
-              src="/radio-live.webp"
-              width={416}
-              height={886}
-              preload
-              alt="Manipur Radio live screen listing today’s programmes"
-            />
-          </div>
+            ))}
+          </nav>
+          <ThemeToggle />
         </div>
       </header>
 
-      <Dial />
-
       <main>
-        <section id="radio" className="radio">
+        <section className="hero" id="top">
+          <Letters />
+          <div className="wrap">
+            <div className="hero-text">
+              <h1>
+                Nganaremba
+                <br />
+                Sharma
+              </h1>
+              <Typewriter phrases={roles} />
+              <p className="lead">
+                I’m a developer in Imphal, India. For three years I’ve built web, mobile and desktop
+                software, and looked after the servers it runs on.
+              </p>
+              <div className="actions">
+                <FillButton href={`mailto:${site.email}`}>Email me</FillButton>
+                <IconButton icon="github" label="GitHub" href={site.github} />
+                <IconButton icon="linkedin" label="LinkedIn" href={site.linkedin} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="work" className="radio">
           <div className="wrap radio-grid">
             <div className="copy">
-              <h2>Manipur Radio</h2>
+              <Heading>Manipur Radio</Heading>
               <p className="lead">
                 An Android app that plays All India Radio Imphal, live or later. If you missed the
                 morning news, you can go back and hear it.
@@ -71,28 +92,17 @@ export default function Home() {
                 </div>
               </dl>
               <p className="tools">Flutter, Dart, WebRTC, REST API</p>
-              <a className="link" href={site.playStore}>
-                Manipur Radio on Google Play
-              </a>
+              <ArrowLink href={site.playStore}>See it on Google Play</ArrowLink>
             </div>
-            <div className="phones">
-              <Image
-                src="/radio-anytime.webp"
-                width={416}
-                height={886}
-                alt="Manipur Radio catch-up screen with a time slider, playback controls and a record button"
-              />
-              <Image
-                src="/radio-news.webp"
-                width={416}
-                height={886}
-                alt="Manipur Radio news screen with a time slider and playback controls"
-              />
+            <div className="phones" data-scroll>
+              {screens.map((s) => (
+                <Image key={s.src} src={s.src} width={416} height={886} alt={s.alt} />
+              ))}
             </div>
           </div>
-          <div className="wrap">
-            <h3>Programmes in seven languages</h3>
-            <ul className="languages">
+          <div className="languages" data-scroll>
+            <p className="wrap tools">Programmes in seven languages</p>
+            <ul>
               {languages.map((l) => (
                 <li key={l}>{l}</li>
               ))}
@@ -100,31 +110,13 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="eyongkart" className="shop">
-          <div className="wrap shop-grid">
-            <div className="shop-pictures">
-              <Image
-                className="bag"
-                src="/eyongkart-bag.webp"
-                width={800}
-                height={506}
-                alt="A woven kouna reed bag featured on the Eyongkart home page"
-              />
-              <Image
-                src="/eyongkart-mats.webp"
-                width={293}
-                height={405}
-                alt="Eyongkart product card for round kouna table mats"
-              />
-              <Image
-                src="/eyongkart-nachom.webp"
-                width={293}
-                height={378}
-                alt="Eyongkart product card for a nachom flower"
-              />
-            </div>
+        <section className="shop" id="eyongkart">
+          <div className="wrap shop-stage" data-scroll>
+            {products.map((p) => (
+              <Image key={p.src} src={p.src} width={p.w} height={p.h} alt={p.alt} />
+            ))}
             <div className="copy">
-              <h2>Eyongkart</h2>
+              <Heading>Eyongkart</Heading>
               <p className="lead">
                 An online shop for handloom and handicrafts from Manipur: kouna reed bags, bamboo
                 ware, phanek.
@@ -134,17 +126,15 @@ export default function Home() {
                 order management, plus the hosting underneath.
               </p>
               <p className="tools">React, Node.js, MongoDB, Stripe, Razorpay, Nginx, Docker</p>
-              <a className="link" href={site.eyongkart}>
-                Visit eyongkart.com
-              </a>
+              <ArrowLink href={site.eyongkart}>Visit eyongkart.com</ArrowLink>
             </div>
           </div>
         </section>
 
-        <section id="day-job" className="job">
-          <div className="wrap">
+        <section id="experience" className="job">
+          <div className="wrap job-grid">
             <div className="job-head">
-              <h2>At Kawasaki Solar Warehousing</h2>
+              <Heading>At Kawasaki Solar Warehousing</Heading>
               <p className="lead">
                 My day job since January 2024. Most of it is internal software, so there are no
                 screenshots, but this is the work.
@@ -152,7 +142,7 @@ export default function Home() {
             </div>
             <ul className="job-list">
               {dayJob.map((j) => (
-                <li key={j.title}>
+                <li key={j.title} data-scroll>
                   <h3>{j.title}</h3>
                   <p>{j.body}</p>
                   <p className="tools">{j.tools}</p>
@@ -162,13 +152,13 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="background" className="background">
+        <section className="background">
           <div className="wrap background-grid">
             <div>
-              <h2>Background</h2>
+              <Heading>Background</Heading>
               <ol className="history">
                 {history.map((h) => (
-                  <li key={h.what}>
+                  <li key={h.what} data-reveal>
                     <span className="when">{h.when}</span>
                     <div>
                       <strong>{h.what}</strong>
@@ -179,10 +169,10 @@ export default function Home() {
               </ol>
             </div>
             <div>
-              <h2>Tools I use</h2>
+              <Heading>Tools I use</Heading>
               <dl className="skills">
                 {skills.map((s) => (
-                  <div key={s.area}>
+                  <div key={s.area} data-reveal>
                     <dt>{s.area}</dt>
                     <dd>{s.list}</dd>
                   </div>
@@ -195,19 +185,16 @@ export default function Home() {
 
       <footer id="contact" className="contact">
         <div className="wrap">
-          <h2>I’m open to full stack roles and freelance work.</h2>
-          <a className="address" href={`mailto:${site.email}`}>
-            {site.email}
-          </a>
-          <p className="actions">
+          <Heading>I’m open to full stack roles and freelance work.</Heading>
+          <div className="address">
+            <a href={`mailto:${site.email}`}>{site.email}</a>
             <CopyEmail email={site.email} />
-            <a className="button" href={site.linkedin}>
-              LinkedIn
-            </a>
-            <a className="button" href={site.github}>
-              GitHub
-            </a>
-          </p>
+          </div>
+          <div className="actions">
+            <FillButton href={`mailto:${site.email}`}>Email me</FillButton>
+            <IconButton icon="github" label="GitHub" href={site.github} />
+            <IconButton icon="linkedin" label="LinkedIn" href={site.linkedin} />
+          </div>
         </div>
       </footer>
     </>
